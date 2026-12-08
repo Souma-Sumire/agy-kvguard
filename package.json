@@ -1,0 +1,21 @@
+{
+  "name": "agy-kvguard",
+  "version": "1.21.0-lite",
+  "type": "module",
+  "description": "Complementary Antigravity plugin: CLI output filtering, SQLite FTS5 context guard, and inline KV-cache countdown with auto keepalive.",
+  "license": "MIT",
+  "engines": {
+    "node": "^22.16.0 || >=24.0.0"
+  },
+  "files": [
+    "assets/",
+    "context/",
+    "hooks/",
+    "rules/",
+    "sidecars/",
+    "skills/",
+    "*.md",
+    "*.json",
+    "LICENSE"
+  ]
+}

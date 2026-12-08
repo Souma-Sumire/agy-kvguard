@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "agy-kvguard",
+  "displayName": "agy-kvguard",
+  "version": "1.21.0-lite",
+  "description": "Complementary Antigravity context guard & KV-cache optimizer: CLI output filtering, SQLite FTS5 context sandbox, auto keepalive, inline countdown & expiry confirmation.",
+  "license": "MIT",
+  "keywords": [
+    "antigravity",
+    "prompt-caching",
+    "kv-cache",
+    "context-management",
+    "fts5"
+  ],
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Analyze a large build or server log in the sandbox and summarize only the root causes",
+    "Index docs directory and search relevant sections",
+    "Show agy-kvguard context savings report"
+  ]
+}
