@@ -264,19 +264,24 @@ export function analyzeTranscriptCache(steps, opts = {}) {
     const usage = extractStepTokenUsage(step);
     if (!usage) continue;
 
+    const cacheRead = Number(usage.cacheReadTokens || 0);
+    const cacheCreation = Number(usage.cacheCreationTokens || 0);
+    const uncachedInput = Number(usage.inputTokens || 0);
+    const ctxTok = Number(usage.contextTokens || 0) || (cacheRead + cacheCreation + uncachedInput);
+    if (ctxTok <= 0 && !usage.outputTokens && !usage.thinkingTokens) continue;
+
     turnsWithUsage++;
     if (usage.model) currentModel = usage.model;
     if (ts > 0) lastPlannerAt = ts;
 
-    const ctxTok = usage.contextTokens || (usage.cachedInput + usage.cacheCreation + usage.uncachedInput);
     currentContextTokens = ctxTok;
     if (latestCompactionEvent && postCompactTokens === 0 && ctxTok > 0) {
       postCompactTokens = ctxTok;
     }
 
-    cachedTokensTotal += usage.cachedInput || 0;
-    cacheCreationTokensTotal += usage.cacheCreation || 0;
-    uncachedInputTokensTotal += usage.uncachedInput || 0;
+    cachedTokensTotal += cacheRead;
+    cacheCreationTokensTotal += cacheCreation;
+    uncachedInputTokensTotal += uncachedInput;
     outputTokensTotal += usage.outputTokens || 0;
     thinkingTokensTotal += usage.thinkingTokens || 0;
 
@@ -286,11 +291,11 @@ export function analyzeTranscriptCache(steps, opts = {}) {
     estimatedSavedUsd += stepCost.savedUsd || 0;
     if (prevTurnTs > 0 && ts > prevTurnTs && prevTurnTokens > 20000) {
       const gapSec = Math.floor((ts - prevTurnTs) / 1000);
-      const hitRatio = ctxTok > 0 ? (usage.cachedInput || 0) / ctxTok : 0;
+      const hitRatio = ctxTok > 0 ? cacheRead / ctxTok : 0;
       if (gapSec >= 30 && gapSec <= 3600) {
         ttlObservations.push({ model: currentModel, gapSec, hit: hitRatio >= 0.4, ts });
       }
-      if (hitRatio < 0.15 && (usage.cacheCreation || usage.uncachedInput) > 20000) {
+      if (hitRatio < 0.15 && (cacheCreation || uncachedInput) > 20000) {
         estimatedWastedUsd += stepCost.actualCostUsd || 0;
       }
     }

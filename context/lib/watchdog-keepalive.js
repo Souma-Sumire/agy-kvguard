@@ -31,7 +31,7 @@ export function computeLeaseTtlTiming(lease, { effectiveTtlSec, nowWallMs } = {}
     Number.isFinite(Number(effectiveTtlSec)) && Number(effectiveTtlSec) > 0
       ? Math.floor(Number(effectiveTtlSec))
       : 0;
-  const idleAnchorTs =
+  const rawIdleAnchor =
     (Number.isFinite(Number(lease?.idleAnchorTs)) && Number(lease.idleAnchorTs) > 0
       ? Math.floor(Number(lease.idleAnchorTs))
       : 0) ||
@@ -42,6 +42,12 @@ export function computeLeaseTtlTiming(lease, { effectiveTtlSec, nowWallMs } = {}
       ? Math.floor(Number(lease.updatedTs))
       : 0) ||
     0;
+  const updatedTs =
+    Number.isFinite(Number(lease?.updatedTs)) && Number(lease.updatedTs) > 0
+      ? Math.floor(Number(lease.updatedTs))
+      : 0;
+  const isActivePhase = Boolean(lease?.phase && lease.phase !== "idle");
+  const idleAnchorTs = isActivePhase && updatedTs > rawIdleAnchor ? updatedTs : rawIdleAnchor;
   if (idleAnchorTs <= 0 || safeNow < idleAnchorTs || safeTtl <= 0) {
     return {
       valid: false,

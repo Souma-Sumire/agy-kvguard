@@ -1,0 +1,6 @@
+{
+  "name": "cache-timer",
+  "command": "node",
+  "args": ["server.mjs"],
+  "restart_policy": "always"
+}

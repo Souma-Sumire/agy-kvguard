@@ -226,7 +226,7 @@ export function recordHookLeaseTransition(store, conversationId, patch = {}) {
     updatedTs: now,
     phaseChangedTs: nextPhase !== prev.phase ? now : prev.phaseChangedTs || now
   };
-  if (nextPhase === WATCHDOG_PHASES.IDLE && !patch.preserveIdleAnchor) {
+  if ((nextPhase === WATCHDOG_PHASES.IDLE || nextPhase === WATCHDOG_PHASES.LLM) && !patch.preserveIdleAnchor) {
     next.idleAnchorTs = Number(patch.idleAnchorTs || now);
   }
   if (!next.title && summaryLookupFn) {
